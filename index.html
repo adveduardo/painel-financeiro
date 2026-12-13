@@ -5,59 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Minhas viagens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Plano: verde-pinheiro e âmbar, igual à página da Serra Gaúcha. Lista de cartões, um por viagem. */
-:root{--bg:#f3f5f1;--card:#fff;--ink:#1b2a22;--mute:#5d6b63;--line:#d9e0d8;--pine:#1f5a41;--pine-soft:#dcebe2;--amber:#b86a00;--amber-soft:#fbead0;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#101a15;--card:#18251e;--ink:#e8efe9;--mute:#9db0a4;--line:#2b3d33;--pine:#6fc79b;--pine-soft:#1f3a2c;--amber:#f0b45a;--amber-soft:#3a2c14;color-scheme:dark}}
+/* Plano: papel de passagem, tinta azul-marinho e carimbo vermelho. Cada viagem é um bilhete com canhoto de data à esquerda. */
+:root{--paper:#f6f1e7;--card:#fffdf8;--ink:#14213d;--mute:#5b6478;--line:#d8d0bd;--stamp:#c8372d;--sea:#1d6a8a;--sea-soft:#dcebf1;--gold:#e2a93b;--f-d:"Archivo",Impact,sans-serif;--f-b:"IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0e1526;--card:#16203a;--ink:#f1ece0;--mute:#a3adc4;--line:#2c3858;--stamp:#ff6b5e;--sea:#6cc3e3;--sea-soft:#1b3550;--gold:#f0bf5c;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:18px}
-h1{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0}
-h2{font-size:21px;margin:0}
-.sub{margin:0;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
-.st{font-size:13px;border-radius:99px;padding:2px 12px;background:var(--pine-soft)}
-.st.plan{background:var(--amber-soft)}
-.when{color:var(--mute);margin:0}
-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-label{display:flex;gap:10px;align-items:center;cursor:pointer}
-input{width:20px;height:20px;accent-color:var(--pine)}
-li.done span{text-decoration:line-through;color:var(--mute)}
-a.go{align-self:flex-start;background:var(--pine);color:var(--bg);text-decoration:none;font-weight:600;border-radius:99px;padding:6px 18px}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.foot{color:var(--mute);font-size:14px;margin:0}
-.foot a{color:var(--pine)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--f-b)}
+h1,h2,h3{font-family:var(--f-d);margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <header>
+<style>
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 72px;display:flex;flex-direction:column;gap:22px}
+.mast{display:flex;flex-direction:column;gap:14px}
+.mast .kick{font:700 13px var(--f-d);letter-spacing:.16em;text-transform:uppercase;color:var(--stamp)}
+.mast h1{font-size:clamp(40px,10vw,72px);font-weight:800;line-height:.95;letter-spacing:-.02em}
+.mast p{margin:0;color:var(--mute);max-width:56ch}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sum div{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.sum b{font:800 30px/1 var(--f-d);font-variant-numeric:tabular-nums}
+.sum span{font-size:14px;color:var(--mute)}
+.flt{display:flex;flex-wrap:wrap;gap:8px}
+.flt button{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:5px 16px;font-weight:600;font-size:15px}
+.flt button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+</style>
+<main class="wrap">
+  <header class="mast">
+    <span class="kick">Cartão de embarque</span>
     <h1>Minhas viagens</h1>
-    <p class="sub">Uma página por viagem, com roteiro e pendências. Marque o que já resolveu.</p>
+    <p>Uma página para cada viagem, com roteiro, hospedagem e pendências. Marque o que já resolveu e escreva suas anotações.</p>
   </header>
-  <div id="list"></div>
-  <p class="foot">Para incluir uma viagem, peça ao Claude. Ele cria uma pasta nova e acrescenta o cartão aqui. O painel financeiro continua em <a href="financeiro/">financeiro/</a>.</p>
+  <section class="sum" aria-label="Resumo">
+    <div><b id="s-trips">0</b><span>viagens</span></div>
+    <div><b id="s-open">0</b><span>pendências abertas</span></div>
+    <div><b id="s-next">-</b><span>dias para a próxima</span></div>
+  </section>
+  <div class="flt" id="flt" role="group" aria-label="Filtrar viagens"></div>
+  <div id="list" style="display:flex;flex-direction:column;gap:18px"></div>
+  <p class="foot" style="margin:0;color:var(--mute);font-size:14px">Para incluir uma viagem, peça ao Claude. Ele cria uma pasta nova e acrescenta o bilhete aqui. O painel financeiro continua em <a href="financeiro/" style="color:var(--sea)">financeiro/</a>.</p>
 </main>
+
+<style>
+.tk{display:grid;grid-template-columns:104px 1fr;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+.stub{background:var(--ink);color:var(--paper);padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;border-right:2px dashed var(--paper)}
+.stub .dn{font:800 44px/1 var(--f-d);font-variant-numeric:tabular-nums}
+.stub .dm{font:700 13px var(--f-d);letter-spacing:.14em;text-transform:uppercase}
+.stub .dd{font-size:12px;opacity:.8}
+.bd{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.bd h2{font-size:26px;line-height:1.05;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stamp{font:800 12px var(--f-d);letter-spacing:.12em;text-transform:uppercase;color:var(--stamp);border:2px solid var(--stamp);border-radius:6px;padding:1px 8px;transform:rotate(-2deg)}
+.stamp.ok{color:var(--sea);border-color:var(--sea)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px;margin:0}
+.facts div{display:flex;flex-direction:column}
+.facts dt{font:700 11px var(--f-d);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:0;font-size:16px}
+.pro{height:6px;background:var(--sea-soft);border-radius:9px;overflow:hidden}
+.pro i{display:block;height:100%;background:var(--sea);width:0;transition:width .25s}
+ul.td{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.td label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.td input{width:20px;height:20px;margin-top:3px;accent-color:var(--sea);flex:none}
+ul.td li.d span{text-decoration:line-through;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;background:var(--stamp);color:#fff;font-weight:600;border-radius:99px;padding:7px 18px;text-decoration:none;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.more{display:none;flex-direction:column;gap:12px;border-top:1px dashed var(--line);padding-top:12px}
+.tk.open .more{display:flex}
+.more h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.more ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:3px}
+textarea{width:100%;min-height:84px;resize:vertical;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px}
+@media (max-width:520px){.tk{grid-template-columns:1fr}.stub{flex-direction:row;gap:10px;justify-content:flex-start;padding:10px 16px;border-right:0;border-bottom:2px dashed var(--paper)}.stub .dn{font-size:32px}}
+</style>
 <script>
 var TRIPS=[
-{id:"gramado",title:"Gramado e Canela",when:"26 a 29 de dezembro de 2026",st:"Roteiro pronto",plan:0,href:"gramado/",
- todo:["Reservar o Airbnb (cancelamento grátis até 14h de 25/12)","Comprar ingressos da Natal Luz no site oficial","Confirmar horários dos restaurantes de Gramado"]},
-{id:"medellin",title:"Medellín e Santa Marta",when:"Datas a definir",st:"Planejando",plan:1,href:"",
- todo:["Reservar hotel em Medellín","Comprar passagens de avião para Santa Marta (ida e volta)"]},
-{id:"bh",title:"Belo Horizonte",when:"Datas a definir",st:"Planejando",plan:1,href:"",
- todo:["Reservar hotel em Belo Horizonte"]}
+{id:"gramado",title:"Gramado e Canela",st:"Roteiro pronto",ok:1,href:"gramado/",start:"2026-12-26",end:"2026-12-29",
+ dn:"26",dm:"DEZ",dd:"até 29/12",
+ facts:[["Duração","4 dias, 3 noites"],["Trajeto","Pelotas, Três Coroas, Gramado e Canela"],["Hospedagem","Studio da Lúci, Três Coroas"],["Transporte","Carro"],["Ingressos","R$ 535 a 555 (Grande Desfile e Parque do Caracol)"],["Evento","Natal Luz, até 17/01/2027"]],
+ todo:["Confirmar o Airbnb (cancelamento grátis até 14h de 25/12)","Comprar os ingressos da Natal Luz no site oficial","Confirmar os horários dos restaurantes de Gramado"],
+ notes:["Três Coroas fica a 25 km de Gramado, cerca de 30 minutos, e a uns 40 minutos de Canela.","Nas noites de show, chegue a Gramado antes das 19h para achar estacionamento.","A volta à noite leva uns 45 minutos por causa do trânsito e da neblina."]},
+{id:"medellin",title:"Medellín e Santa Marta",st:"Planejando",ok:0,href:"",start:"",end:"",
+ dn:"?",dm:"DATAS",dd:"a definir",
+ facts:[["Destinos","Medellín e Santa Marta, na Colômbia"],["Transporte","Avião, ida e volta até Santa Marta"],["Hospedagem","A reservar"]],
+ todo:["Reservar hotel em Medellín","Comprar as passagens de avião para Santa Marta, ida e volta"],
+ notes:["Antes se pensava em alugar carro, e a ideia agora é ir de avião."]},
+{id:"bh",title:"Belo Horizonte",st:"Planejando",ok:0,href:"",start:"",end:"",
+ dn:"?",dm:"DATAS",dd:"a definir",
+ facts:[["Destino","Belo Horizonte, MG"],["Hospedagem","A reservar"]],
+ todo:["Reservar hotel em Belo Horizonte"],
+ notes:[]}
 ];
-var key="viagens:done",done={};
-try{done=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
-function draw(){
- document.getElementById("list").innerHTML=TRIPS.map(function(t){
-  return '<section class="card"><div class="top"><h2>'+t.title+'</h2><span class="st'+(t.plan?' plan':'')+'">'+t.st+'</span></div><p class="when">'+t.when+'</p><ul>'+
-  t.todo.map(function(x,i){var k=t.id+i;return '<li class="'+(done[k]?'done':'')+'"><label><input type="checkbox" data-k="'+k+'"'+(done[k]?' checked':'')+'><span>'+x+'</span></label></li>'}).join("")+'</ul>'+
-  (t.href?'<a class="go" href="'+t.href+'">Abrir roteiro</a>':'')+'</section>'}).join("");
+var KEY="viagens:v2",S={done:{},notes:{},open:{}},filter="todas";
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function pend(t){return t.todo.filter(function(x,i){return !S.done[t.id+i]}).length}
+function days(t){if(!t.start)return null;var n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),s=new Date(t.start+"T00:00:00");return Math.ceil((s-a)/864e5)}
+function shown(){return TRIPS.filter(function(t){return filter==="todas"||(filter==="prontas"&&t.ok)||(filter==="planejando"&&!t.ok)})}
+function summary(){
+  $("s-trips").textContent=TRIPS.length;
+  $("s-open").textContent=TRIPS.reduce(function(a,t){return a+pend(t)},0);
+  var d=TRIPS.map(days).filter(function(x){return x!==null&&x>=0}).sort(function(a,b){return a-b});
+  $("s-next").textContent=d.length?d[0]:"-";
 }
-document.getElementById("list").addEventListener("change",function(e){var k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}draw()});
-draw();
+function filters(){
+  var o=[["todas","Todas"],["prontas","Roteiro pronto"],["planejando","Planejando"]];
+  $("flt").innerHTML=o.map(function(x){return '<button data-f="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+'</button>'}).join("");
+}
+function draw(){
+  var focus=document.activeElement&&document.activeElement.id;
+  $("list").innerHTML=shown().map(function(t){
+    var p=pend(t),tot=t.todo.length,dd=days(t),
+    cd=dd===null?"":(dd>1?"Faltam "+dd+" dias":dd===1?"Começa amanhã":dd===0?"Começa hoje":"");
+    return '<article class="tk'+(S.open[t.id]?' open':'')+'"><div class="stub"><span class="dn">'+t.dn+'</span><span class="dm">'+t.dm+'</span><span class="dd">'+t.dd+'</span></div><div class="bd">'+
+    '<div class="row"><h2>'+t.title+'</h2><span class="stamp'+(t.ok?' ok':'')+'">'+t.st+'</span></div>'+
+    (cd?'<div class="row" style="color:var(--mute)">'+cd+'</div>':'')+
+    '<dl class="facts">'+t.facts.map(function(f){return '<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>'}).join("")+'</dl>'+
+    '<div class="pro" aria-hidden="true"><i style="width:'+((tot-p)/tot*100)+'%"></i></div>'+
+    '<div style="color:var(--mute);font-size:14px">'+(tot-p)+' de '+tot+' pendências resolvidas</div>'+
+    '<ul class="td">'+t.todo.map(function(x,i){var k=t.id+i;return '<li class="'+(S.done[k]?'d':'')+'"><label><input type="checkbox" data-k="'+k+'"'+(S.done[k]?' checked':'')+'><span>'+x+'</span></label></li>'}).join("")+'</ul>'+
+    '<div class="btns">'+(t.href?'<a class="btn" href="'+t.href+'">Abrir roteiro</a>':'')+'<button class="btn alt" id="tg-'+t.id+'" data-t="'+t.id+'" aria-expanded="'+(!!S.open[t.id])+'">'+(S.open[t.id]?'Fechar detalhes':'Detalhes e anotações')+'</button></div>'+
+    '<div class="more">'+(t.notes.length?'<div><h3>Para lembrar</h3><ul>'+t.notes.map(function(n){return '<li>'+n+'</li>'}).join("")+'</ul></div>':'')+
+    '<div><h3><label for="nt-'+t.id+'">Minhas anotações</label></h3><textarea id="nt-'+t.id+'" data-n="'+t.id+'" placeholder="Escreva aqui o que não pode esquecer.">'+(S.notes[t.id]||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</textarea></div></div>'+
+    '</div></article>'}).join("");
+  summary();
+  if(focus){var f=$(focus);if(f&&f.focus)f.focus()}
+}
+$("flt").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filter=b.dataset.f;filters();draw()});
+$("list").addEventListener("change",function(e){var k=e.target.dataset.k;if(!k)return;S.done[k]=e.target.checked;save();draw()});
+$("list").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;S.open[b.dataset.t]=!S.open[b.dataset.t];save();draw()});
+$("list").addEventListener("input",function(e){var n=e.target.dataset.n;if(!n)return;S.notes[n]=e.target.value;save()});
+filters();draw();
 </script>
 </body>
 </html>
