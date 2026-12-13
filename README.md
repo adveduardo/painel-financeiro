@@ -1,26 +1,33 @@
-# Painel Financeiro: Imóveis e Carros
+# Viagens
 
-Página estática (`index.html`) que lê uma planilha do Google Sheets e mostra
-cartões de totais, quatro gráficos (Chart.js), tabelas e filtros, comparando o
-rendimento dos imóveis com 12% ao ano da LCI.
+Páginas estáticas de GitHub Pages, sem build. As páginas têm `noindex`.
 
-## Privacidade
+- `index.html`: lista das viagens e das pendências de cada uma.
+- `gramado/`: roteiro de Gramado e Canela, 26 a 29/12/2026.
+- `financeiro/`: Painel Financeiro de imóveis e carros (antes na raiz deste repositório).
+
+Para uma viagem nova, crie uma pasta com `index.html` e acrescente um item em `TRIPS` no `index.html` da raiz.
+
+## Painel financeiro
+
+Lê uma planilha do Google Sheets e mostra cartões de totais, quatro gráficos
+(Chart.js), tabelas e filtros, comparando o rendimento dos imóveis com 12% ao ano da LCI.
+
+### Privacidade
 
 - O link ou ID da planilha **não está no código**. Ele é colado no campo a cada
   uso e não fica salvo no navegador.
-- A página tem `noindex`, então buscadores não devem listá-la.
 - A planilha precisa estar compartilhada como **"Qualquer pessoa com o link: Leitor"**,
-  porque a página a lê direto do navegador. Ou seja: quem tiver o link da
-  planilha consegue ver os dados. O link da página, sozinho, não mostra nada.
+  porque a página a lê direto do navegador. Quem tiver o link da planilha vê os dados.
 
-## Como usar
+### Como usar
 
-1. Abra a página publicada.
+1. Abra `financeiro/`.
 2. Cole o link da planilha (ou só o ID) e clique em **Processar**.
 
-## Formato da planilha
+### Formato da planilha
 
-As abas têm que manter estes nomes e esta ordem de colunas (a linha 1 é o cabeçalho):
+As abas têm que manter nomes e ordem de colunas (linha 1 é o cabeçalho):
 
 **Página1 (imóveis):** Imóvel, Valor de compra, Manutenção acumulada,
 Valor investido total, Aluguel mensal, Meses vagos no ano, Receita anual líquida,

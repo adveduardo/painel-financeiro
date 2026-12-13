@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viagem Serra Gaúcha</title>
+<meta name="claude:search" content="Roteiro interativo de quatro dias na Serra Gaúcha, de 26 a 29 de dezembro de 2026, com base em Três Coroas e passeios em Gramado e Canela durante o Natal Luz. Abas por dia, linha do tempo com checklist, mapa esquemático do trajeto e simulador de gastos com ingressos. Visual de guia de viagem em tons de verde-pinheiro e âmbar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plano: verde-pinheiro de serra, âmbar de luz de Natal, neutros frios. Uma coluna central, abas por dia, linha do tempo. */
+:root{--bg:#f3f5f1;--card:#ffffff;--ink:#1b2a22;--mute:#5d6b63;--line:#d9e0d8;--pine:#1f5a41;--pine-soft:#dcebe2;--amber:#b86a00;--amber-soft:#fbead0;--free:#1f6f4a;--paid:#9a3d1f;--font-d:"Bricolage Grotesque",system-ui,sans-serif;--font-b:"Source Sans 3",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a15;--card:#18251e;--ink:#e8efe9;--mute:#9db0a4;--line:#2b3d33;--pine:#6fc79b;--pine-soft:#1f3a2c;--amber:#f0b45a;--amber-soft:#3a2c14;--free:#7fd3a4;--paid:#f0976f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a15;--card:#18251e;--ink:#e8efe9;--mute:#9db0a4;--line:#2b3d33;--pine:#6fc79b;--pine-soft:#1f3a2c;--amber:#f0b45a;--amber-soft:#3a2c14;--free:#7fd3a4;--paid:#f0976f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font-b)}
+h1,h2,h3{font-family:var(--font-d);text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.hero{background:var(--pine);color:#fff;border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+:root[data-theme="dark"] .hero,:root:not([data-theme="light"]) .hero{--hero-ink:#0d1a13}
+.hero .eyebrow{font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(28px,7vw,42px);line-height:1.08;font-weight:700}
+.hero p{margin:0;opacity:.92;max-width:52ch}
+.hero .count{align-self:flex-start;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#1f4a37}}
+:root[data-theme="dark"] .hero{background:#1f4a37}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.base{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.base div{display:flex;flex-direction:column;gap:2px}
+.base b{font-family:var(--font-d);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.base span{font-size:16px}
+</style>
+<main class="wrap">
+  <a href="../" style="color:var(--pine);font-weight:600;text-decoration:none">← Todas as viagens</a>
+  <header class="hero">
+    <span class="eyebrow">26 a 29 de dezembro de 2026</span>
+    <h1>Natal Luz na Serra Gaúcha</h1>
+    <p>Dias em Gramado e Canela, noites no Studio da Lúci em Três Coroas. Toque num dia para ver o roteiro, marque o que já fez e some os ingressos.</p>
+    <span class="count" id="count"></span>
+  </header>
+
+  <section class="panel" aria-labelledby="base-t">
+    <h2 id="base-t">Base da viagem</h2>
+    <div class="base">
+      <div><b>Hospedagem</b><span>Studio da Lúci, centro de Três Coroas</span></div>
+      <div><b>Check-in</b><span>Sáb 26/12, a partir das 14h</span></div>
+      <div><b>Check-out</b><span>Ter 29/12, até as 11h</span></div>
+      <div><b>Até Gramado</b><span>25 km, cerca de 30 min</span></div>
+      <div><b>Até Canela</b><span>cerca de 40 min</span></div>
+      <div><b>Volta à noite</b><span>conte 45 min por causa do trânsito e da neblina</span></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;transition:background .15s,border-color .15s}
+.tab .dw{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.tab .dn{font-family:var(--font-d);font-size:26px;font-weight:700;line-height:1}
+.tab .pg{font-size:12px;color:var(--mute)}
+.tab[aria-selected="true"]{background:var(--pine);border-color:var(--pine)}
+.tab[aria-selected="true"] .dw,.tab[aria-selected="true"] .dn,.tab[aria-selected="true"] .pg{color:var(--bg)}
+.day-head{display:flex;flex-direction:column;gap:6px}
+.day-head h2{font-size:24px;line-height:1.15}
+.bar{height:8px;background:var(--pine-soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pine);border-radius:99px;transition:width .25s}
+.bar-l{font-size:14px;color:var(--mute)}
+.route svg{width:100%;height:auto;display:block}
+.route .ln{stroke:var(--line);stroke-width:3;fill:none}
+.route .ln.dash{stroke-dasharray:6 6}
+.route .nd circle{fill:var(--card);stroke:var(--line);stroke-width:3;transition:all .2s}
+.route .nd text{fill:var(--mute);font:600 14px var(--font-b);text-anchor:middle}
+.route .nd.on circle{fill:var(--pine);stroke:var(--pine)}
+.route .nd.on text{fill:var(--ink)}
+.route .lb{fill:var(--mute);font:13px var(--font-b);text-anchor:middle}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--amber-soft);border-color:var(--amber);color:var(--ink)}
+</style>
+<main class="wrap" style="padding-top:0;padding-bottom:0">
+  <nav class="tabs" role="tablist" aria-label="Dias da viagem" id="tabs"></nav>
+  <section class="panel route" aria-label="Trajeto do dia">
+    <svg viewBox="0 0 600 130" role="img" aria-label="Esquema do trajeto: Pelotas, Três Coroas, Gramado e Canela">
+      <path class="ln dash" d="M60 90 H190"/>
+      <path class="ln" d="M190 90 H380"/>
+      <path class="ln" d="M380 90 H520"/>
+      <path class="ln" d="M190 90 C 260 20, 450 20, 520 90"/>
+      <text class="lb" x="125" y="78">estrada</text>
+      <text class="lb" x="285" y="112">25 km · 30 min</text>
+      <text class="lb" x="355" y="30">40 min</text>
+      <g class="nd" id="n-pel"><circle cx="60" cy="90" r="11"/><text x="60" y="124">Pelotas</text></g>
+      <g class="nd" id="n-tc"><circle cx="190" cy="90" r="11"/><text x="190" y="62">Três Coroas</text></g>
+      <g class="nd" id="n-gra"><circle cx="380" cy="90" r="11"/><text x="380" y="62">Gramado</text></g>
+      <g class="nd" id="n-can"><circle cx="520" cy="90" r="11"/><text x="520" y="124">Canela</text></g>
+    </svg>
+  </section>
+  <div class="day-head">
+    <h2 id="day-title"></h2>
+    <div class="bar"><i id="bar"></i></div>
+    <span class="bar-l" id="bar-l"></span>
+  </div>
+  <div class="filters">
+    <button class="chip" id="f-opt" aria-pressed="true">Mostrar opcionais</button>
+    <button class="chip" id="f-free" aria-pressed="false">Só gratuitos</button>
+  </div>
+</main>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.it{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;transition:opacity .2s}
+.it .tm{font-family:var(--font-d);font-weight:700;font-size:17px;color:var(--pine);line-height:1.3}
+.it h3{font-size:18px;line-height:1.25;margin-bottom:2px}
+.it p{margin:0;color:var(--mute);font-size:16px}
+.it .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.tag{font-size:13px;border-radius:99px;padding:2px 10px;background:var(--pine-soft);color:var(--ink)}
+.tag.free{color:var(--free)}
+.tag.paid{color:var(--paid);background:var(--amber-soft)}
+.tag.opt{background:transparent;border:1px dashed var(--mute);color:var(--mute)}
+.yt{font-size:14px;font-weight:600;color:var(--paid);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.yt:hover{background:var(--amber-soft)}
+.it.done{opacity:.55}
+.it.done h3{text-decoration:line-through}
+.ck{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:15px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--pine)}
+.it[hidden]{display:none}
+@media (max-width:420px){.it{grid-template-columns:1fr;gap:4px}}
+</style>
+<main class="wrap" style="padding-top:0;padding-bottom:0">
+  <ol class="tl" id="tl"></ol>
+</main>
+
+<style>
+.cost-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.cost-row:first-of-type{border-top:0}
+.cost-row label{flex:1;display:flex;gap:10px;align-items:center;cursor:pointer}
+.cost-row input{width:20px;height:20px;accent-color:var(--pine)}
+.cost-row .pr{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding-top:12px;border-top:2px solid var(--ink)}
+.total strong{font-family:var(--font-d);font-size:26px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--amber);font-weight:700}
+details[open] summary::after{content:"–"}
+details p{margin:6px 0 0;color:var(--mute);font-size:16px}
+</style>
+<main class="wrap" style="padding-top:0">
+  <section class="panel" aria-labelledby="cost-t">
+    <h2 id="cost-t">Simulador de gastos com ingressos</h2>
+    <div id="costs"></div>
+    <div class="total"><span>Total estimado</span><strong id="total">R$ 0</strong></div>
+    <p class="note">Preços de um revendedor, vistos em 12/12, e podem mudar. Compre só no site oficial. Nada está reservado nem comprado.</p>
+  </section>
+  <section class="panel" aria-labelledby="pre-t">
+    <h2 id="pre-t">Antes de ir</h2>
+    <details><summary>Ingressos da Natal Luz</summary><p>O evento vai de 22/10/2026 a 17/01/2027. Os shows pagos têm ingresso à parte e os gratuitos não precisam de ingresso. Compre só no site oficial.</p></details>
+    <details><summary>Restaurantes de Gramado</summary><p>Os horários vêm de uma lista de 2022, então vale confirmar antes de ir. Os de Canela são de uma lista de setembro de 2026.</p></details>
+    <details><summary>Noites de show</summary><p>O centro de Gramado lota e o estacionamento fica difícil. Chegar antes das 19h ajuda.</p></details>
+    <details><summary>Cancelamento do Airbnb</summary><p>É grátis até as 14h de 25/12.</p></details>
+    <details><summary>Agenda e transporte</summary><p>De 26 a 29/12 a agenda só tem as aulas da academia, sem conflito. O roteiro considera carro, porque não há passagem nem aluguel no e-mail.</p></details>
+  </section>
+</main>
+
+<script>
+var DAYS=[
+{id:"sab",w:"Sáb",n:26,title:"Sábado, 26/12: chegada e primeira noite em Gramado",nodes:["pel","tc","gra"],items:[
+{id:"s1",t:"Manhã",h:"Estrada de Pelotas",d:"Pelo caminho de Porto Alegre, Três Coroas vem antes de Gramado, então dá para fazer o check-in na passagem.",tags:["Estrada"]},
+{id:"s2",t:"14h",h:"Check-in no Airbnb",d:"Descanso rápido no Studio da Lúci.",tags:["Três Coroas"]},
+{id:"s3",t:"Opção",h:"Templo Khadro Ling",d:"A uns 7 km do Airbnb. Abre no fim de semana até 16h30 e fecha segunda e terça, então este é o melhor dia.",tags:["Três Coroas","free"],opt:1},
+{id:"s4",t:"16h",h:"Subida para Gramado",d:"Avenida Borges de Medeiros, Rua Coberta e Vila de Natal na Praça das Etnias (aberta das 9h às 21h).",tags:["Gramado","free"]},
+{id:"s5",t:"18h30",h:"Jantar cedo no centro",d:"Cantina Pastaciutta ou Maximilia.",tags:["Gramado"]},
+{id:"s6",t:"20h",h:"Despertar das Luzes",d:"Em frente ao Palácio dos Festivais.",tags:["Gramado","free"]},
+{id:"s7",t:"20h",h:"Nativitaten no Serra Park",d:"Show ao ar livre, alternativa ao Despertar das Luzes. Cerca de R$360 a inteira.",tags:["Gramado","paid"],opt:1,cost:"nativ"},
+{id:"s8",t:"Noite",h:"Volta para Três Coroas",d:"Conte uns 45 minutos.",tags:["Estrada"]}]},
+{id:"dom",w:"Dom",n:27,title:"Domingo, 27/12: Gramado o dia inteiro",nodes:["tc","gra"],items:[
+{id:"d1",t:"9h",h:"Saída de Três Coroas",d:"Chegar cedo ajuda a achar estacionamento.",tags:["Estrada"]},
+{id:"d2",t:"9h30",h:"Lago Negro e Rua Torta",d:"",tags:["Gramado","free"]},
+{id:"d3",t:"11h",h:"Mini Mundo ou Lago Joaquina Rita Bier",d:"",tags:["Gramado"]},
+{id:"d4",t:"12h30",h:"Almoço de galeto",d:"Casa di Paolo ou Per Voi.",tags:["Gramado"]},
+{id:"d5",t:"15h",h:"Parada de Natal",d:"Pela Borges de Medeiros. Só sexta, sábado e domingo.",tags:["Gramado","free"]},
+{id:"d6",t:"15h ou 18h",h:"Brilho do Natal",d:"A partir de R$99 a meia.",tags:["Gramado","paid"],opt:1,cost:"brilho"},
+{id:"d7",t:"18h",h:"Fondue antes do show",d:"Maximilia ou Le Chalet de La Fondue.",tags:["Gramado"]},
+{id:"d8",t:"20h",h:"Grande Desfile na Expogramado",d:"Coberto, cerca de R$420 a inteira. Se preferir, veja o Despertar das Luzes, caso não tenha visto no sábado.",tags:["Gramado","paid"],cost:"desfile"},
+{id:"d9",t:"Noite",h:"Volta para Três Coroas",d:"",tags:["Estrada"]}]},
+{id:"seg",w:"Seg",n:28,title:"Segunda, 28/12: Canela de dia, Gramado à noite",nodes:["tc","gra","can"],items:[
+{id:"m1",t:"9h",h:"Saída para Canela",d:"Uns 40 minutos.",tags:["Estrada"]},
+{id:"m2",t:"9h45",h:"Parque do Caracol",d:"Aberto das 9h às 19h. Leve comprovante de nascimento ou residência no RS para o desconto do Bilhete Gaúcho. Conte 2 a 3 horas.",tags:["Canela","paid"],cost:"caracol"},
+{id:"m3",t:"12h30",h:"Strudel no Castelinho Caracol",d:"Perto do parque.",tags:["Canela"]},
+{id:"m4",t:"13h",h:"Almoço",d:"Olímpia (das 11h30 às 15h) ou Pappardelle.",tags:["Canela"]},
+{id:"m5",t:"Tarde",h:"Catedral de Pedra e centro de Canela",d:"",tags:["Canela","free"]},
+{id:"m6",t:"Tarde",h:"Skyglass",d:"Se quiser. Ingresso pago, sem preço no roteiro.",tags:["Canela","paid"],opt:1},
+{id:"m7",t:"Noite",h:"Nativitaten ou fondue no Terrazo",d:"Nativitaten às 20h em Gramado, se não foi no sábado. O Terrazo, em Canela, abre segunda das 18h30 às 22h.",tags:["Gramado","Canela"]},
+{id:"m8",t:"Noite",h:"Volta para Três Coroas",d:"",tags:["Estrada"]}]},
+{id:"ter",w:"Ter",n:29,title:"Terça, 29/12: saída e volta para casa",nodes:["pel","tc","gra"],items:[
+{id:"t1",t:"Até 11h",h:"Check-out do Airbnb",d:"",tags:["Três Coroas"]},
+{id:"t2",t:"Manhã",h:"Última volta em Gramado",d:"Café colonial, como o Café Bela Vista, e chocolate. Gramado fica no sentido contrário de casa, então soma cerca de 1 hora de estrada ida e volta.",tags:["Gramado"],opt:1},
+{id:"t3",t:"Alternativa",h:"Almoço em Três Coroas",d:"Trigu's ou Bistrô Filler, e estrada logo depois.",tags:["Três Coroas"],opt:1},
+{id:"t4",t:"Tarde",h:"Volta para Pelotas",d:"",tags:["Estrada"]}]}
+];
+var COSTS=[
+{id:"nativ",l:"Nativitaten (sáb 26)",min:360,max:360,on:0},
+{id:"desfile",l:"Grande Desfile (dom 27)",min:420,max:420,on:1},
+{id:"brilho",l:"Brilho do Natal (dom 27, meia)",min:99,max:99,on:0},
+{id:"caracol",l:"Parque do Caracol (seg 28)",min:115,max:135,on:1}
+];
+var YT={s3:"Templo Khadro Ling Três Coroas",s4:"Gramado Rua Coberta Vila de Natal",s6:"Despertar das Luzes Gramado Natal Luz",s7:"Nativitaten Gramado Natal Luz",d2:"Lago Negro Gramado",d3:"Mini Mundo Gramado",d5:"Parada de Natal Gramado Natal Luz",d6:"Brilho do Natal Gramado",d8:"Grande Desfile Natal Luz Gramado",m2:"Parque do Caracol Canela",m5:"Catedral de Pedra Canela",m6:"Skyglass Canela"};
+var NODE={pel:"n-pel",tc:"n-tc",gra:"n-gra",can:"n-can"};
+var $=function(i){return document.getElementById(i)};
+var store={get:function(k,f){try{var v=localStorage.getItem("serra26:"+k);return v===null?f:JSON.parse(v)}catch(e){return f}},set:function(k,v){try{localStorage.setItem("serra26:"+k,JSON.stringify(v))}catch(e){}}};
+var done=store.get("done",{}),costOn=store.get("cost",{}),showOpt=store.get("opt",true),onlyFree=false;
+var cur=0,hash=location.hash.replace("#","");
+DAYS.forEach(function(d,i){if(d.id===hash)cur=i});
+if(!hash)cur=store.get("tab",0);
+if(cur<0||cur>3)cur=0;
+var R=function(n){return "R$ "+n.toLocaleString("pt-BR")};
+
+function progress(d){var t=d.items.filter(function(x){return !x.opt}),n=t.filter(function(x){return done[x.id]}).length;return [n,t.length]}
+function drawTabs(){
+  $("tabs").innerHTML=DAYS.map(function(d,i){var p=progress(d);
+    return '<button class="tab" role="tab" id="tab-'+d.id+'" aria-selected="'+(i===cur)+'" data-i="'+i+'"><span class="dw">'+d.w+'</span><span class="dn">'+d.n+'</span><span class="pg">'+p[0]+'/'+p[1]+'</span></button>'}).join("");
+}
+function drawDay(){
+  var d=DAYS[cur];
+  $("day-title").textContent=d.title;
+  Object.keys(NODE).forEach(function(k){$(NODE[k]).classList.toggle("on",d.nodes.indexOf(k)>-1)});
+  var p=progress(d);
+  $("bar").style.width=(p[1]?p[0]/p[1]*100:0)+"%";
+  $("bar-l").textContent=p[0]+" de "+p[1]+" paradas principais feitas";
+  $("tl").innerHTML=d.items.map(function(x){
+    var tags=x.tags.map(function(t){return t==="free"?'<span class="tag free">gratuito</span>':t==="paid"?'<span class="tag paid">pago</span>':'<span class="tag">'+t+'</span>'}).join("");
+    if(x.opt)tags+='<span class="tag opt">opcional</span>';
+    var hide=(x.opt&&!showOpt)||(onlyFree&&x.tags.indexOf("free")<0);
+    return '<li class="it'+(done[x.id]?' done':'')+'"'+(hide?' hidden':'')+'><div class="tm">'+x.t+'</div><div><h3>'+x.h+'</h3>'+(x.d?'<p>'+x.d+'</p>':'')+'<div class="row">'+tags+(YT[x.id]?'<a class="yt" href="https://www.youtube.com/results?search_query='+encodeURIComponent(YT[x.id])+'" target="_blank" rel="noopener">▶ YouTube</a>':'')+'<label class="ck"><input type="checkbox" data-id="'+x.id+'"'+(done[x.id]?' checked':'')+'> feito</label></div></div></li>'}).join("");
+  $("f-opt").setAttribute("aria-pressed",showOpt);
+  $("f-free").setAttribute("aria-pressed",onlyFree);
+}
+function drawCosts(){
+  $("costs").innerHTML=COSTS.map(function(c){var on=c.id in costOn?costOn[c.id]:c.on;
+    return '<div class="cost-row"><label><input type="checkbox" data-c="'+c.id+'"'+(on?' checked':'')+'> '+c.l+'</label><span class="pr">'+(c.min===c.max?R(c.min):R(c.min)+' a '+R(c.max))+'</span></div>'}).join("");
+  var lo=0,hi=0;COSTS.forEach(function(c){var on=c.id in costOn?costOn[c.id]:c.on;if(on){lo+=c.min;hi+=c.max}});
+  $("total").textContent=lo===hi?R(lo):R(lo)+" a "+R(hi);
+}
+function go(i){cur=i;store.set("tab",i);try{history.replaceState(null,"","#"+DAYS[i].id)}catch(e){}drawTabs();drawDay()}
+$("tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)go(+b.dataset.i)});
+$("tl").addEventListener("change",function(e){var id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;store.set("done",done);drawTabs();drawDay()});
+$("costs").addEventListener("change",function(e){var id=e.target.dataset.c;if(!id)return;costOn[id]=e.target.checked;store.set("cost",costOn);drawCosts()});
+$("f-opt").onclick=function(){showOpt=!showOpt;store.set("opt",showOpt);drawDay()};
+$("f-free").onclick=function(){onlyFree=!onlyFree;drawDay()};
+window.addEventListener("hashchange",function(){var h=location.hash.replace("#","");DAYS.forEach(function(d,i){if(d.id===h&&i!==cur)go(i)})});
+
+var now=new Date(),start=new Date(2026,11,26),end=new Date(2026,11,29,23,59);
+var diff=Math.ceil((start-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+$("count").textContent=diff>1?"Faltam "+diff+" dias":diff===1?"Começa amanhã":now<=end?"Viagem em andamento":"Viagem concluída";
+drawTabs();drawDay();drawCosts();
+</script>
+</body>
+</html>
