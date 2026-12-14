@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viagem a Belo Horizonte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plano: terra vermelha de Minas, ferro e ouro. Uma coluna central, abas por dia, linha do tempo. */
+:root{--bg:#f6f1ea;--card:#ffffff;--ink:#2a1d17;--mute:#6b5c53;--line:#e3d8cc;--main:#9c3d1c;--main-soft:#f3e0d5;--gold:#a8780f;--gold-soft:#f7ecd0;--free:#2f6b3f;--paid:#9c3d1c;--font-d:"Bricolage Grotesque",system-ui,sans-serif;--font-b:"Source Sans 3",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1411;--card:#241b17;--ink:#f1e8e1;--mute:#b5a59a;--line:#3a2d26;--main:#f08a62;--main-soft:#3d241a;--gold:#e8bd5a;--gold-soft:#3a2f17;--free:#8fd3a0;--paid:#f5a07e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font-b)}
+h1,h2,h3{font-family:var(--font-d);text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--main)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.hero{background:#9c3d1c;color:#fff;border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+@media (prefers-color-scheme:dark){.hero{background:#6e2a13}}
+.hero .eyebrow{font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(28px,7vw,42px);line-height:1.08;font-weight:700}
+.hero p{margin:0;opacity:.92;max-width:54ch}
+.hero .count{align-self:flex-start;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.base{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.base div{display:flex;flex-direction:column;gap:2px}
+.base b{font-family:var(--font-d);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.base span{font-size:16px}
+.warn{background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:16px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.tab .dw{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.tab .dn{font-family:var(--font-d);font-size:24px;font-weight:700;line-height:1}
+.tab .pg{font-size:12px;color:var(--mute)}
+.tab[aria-selected="true"]{background:var(--main);border-color:var(--main)}
+.tab[aria-selected="true"] .dw,.tab[aria-selected="true"] .dn,.tab[aria-selected="true"] .pg{color:var(--bg)}
+.day-head{display:flex;flex-direction:column;gap:6px}
+.day-head h2{font-size:24px;line-height:1.15}
+.bar{height:8px;background:var(--main-soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--main);border-radius:99px;transition:width .25s}
+.bar-l{font-size:14px;color:var(--mute)}
+.route svg{width:100%;height:auto;display:block}
+.route .ln{stroke:var(--line);stroke-width:3;fill:none}
+.route .nd circle{fill:var(--card);stroke:var(--line);stroke-width:3}
+.route .nd text{fill:var(--mute);font:600 14px var(--font-b);text-anchor:middle}
+.route .nd.on circle{fill:var(--main);stroke:var(--main)}
+.route .nd.on text{fill:var(--ink)}
+.route .lb{fill:var(--mute);font:13px var(--font-b);text-anchor:middle}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.it{display:grid;grid-template-columns:70px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.it .tm{font-family:var(--font-d);font-weight:700;font-size:17px;color:var(--main);line-height:1.3}
+.it h3{font-size:18px;line-height:1.25;margin-bottom:2px}
+.it p{margin:0;color:var(--mute);font-size:16px}
+.it .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.tag{font-size:13px;border-radius:99px;padding:2px 10px;background:var(--main-soft);color:var(--ink)}
+.tag.free{color:var(--free)}
+.tag.paid{color:var(--paid);background:var(--gold-soft)}
+.tag.opt{background:transparent;border:1px dashed var(--mute);color:var(--mute)}
+.yt{font-size:14px;font-weight:600;color:var(--paid);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.it.done{opacity:.55}
+.it.done h3{text-decoration:line-through}
+.ck{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:15px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--main)}
+.it[hidden]{display:none}
+@media (max-width:420px){.it{grid-template-columns:1fr;gap:4px}.tab .dn{font-size:20px}}
+.hotel{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.hotel:first-of-type{border-top:0;padding-top:0}
+.hotel h3{font-size:18px}
+.hotel p{margin:0;color:var(--mute);font-size:16px}
+.hotel .pr{font-weight:600;color:var(--ink)}
+.cost-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.cost-row:first-of-type{border-top:0}
+.cost-row label{flex:1;display:flex;gap:10px;align-items:center;cursor:pointer}
+.cost-row input{width:20px;height:20px;accent-color:var(--main)}
+.cost-row .pr{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding-top:12px;border-top:2px solid var(--ink)}
+.total strong{font-family:var(--font-d);font-size:26px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--gold);font-weight:700}
+details[open] summary::after{content:"–"}
+details p{margin:6px 0 0;color:var(--mute);font-size:16px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a href="../" style="font-weight:600;text-decoration:none">← Todas as viagens</a>
+  <header class="hero">
+    <span class="eyebrow">Datas a definir · família, 4 pessoas</span>
+    <h1>Belo Horizonte em família</h1>
+    <p>Cinco dias entre o Centro, a Praça da Liberdade, a Pampulha e um dia inteiro em Inhotim. Toque num dia para ver o roteiro, marque o que já fez e some os ingressos.</p>
+    <span class="count" id="count">Datas ainda não confirmadas</span>
+  </header>
+
+  <section class="panel" aria-labelledby="base-t">
+    <h2 id="base-t">Base da viagem</h2>
+    <div class="base">
+      <div><b>Ida</b><span>LATAM LA3590, Porto Alegre 17h50, Confins 20h00</span></div>
+      <div><b>Volta</b><span>LATAM LA3591, Confins 20h45, Porto Alegre 23h00</span></div>
+      <div><b>Viajantes</b><span>2 adultos e 2 crianças</span></div>
+      <div><b>Hospedagem</b><span>A reservar, de preferência na Savassi</span></div>
+      <div><b>Confins até a Savassi</b><span>cerca de 40 km, uns 45 min sem trânsito</span></div>
+      <div><b>BH até Inhotim</b><span>cerca de 60 km, em Brumadinho</span></div>
+    </div>
+  </section>
+
+  <div class="warn" role="note"><b>Antes de fixar os dias:</b> Inhotim, o Zoológico e a maioria dos museus fecham às segundas, e em dezembro Inhotim abre só de quarta a domingo. Se algum dia cheio cair numa segunda, use esse dia para o Centro e o Mercado Central, que abre de segunda a sábado.</div>
+</main>
+
+<main class="wrap" style="padding-top:0;padding-bottom:0">
+  <nav class="tabs" role="tablist" aria-label="Dias da viagem" id="tabs"></nav>
+  <section class="panel route" aria-label="Trajeto do dia">
+    <svg viewBox="0 0 600 140" role="img" aria-label="Esquema: Confins, Pampulha, Centro e Savassi, Inhotim">
+      <path class="ln" d="M70 40 L230 40"/>
+      <path class="ln" d="M230 40 L360 95"/>
+      <path class="ln" d="M70 40 L360 95"/>
+      <path class="ln" d="M360 95 L530 95"/>
+      <text class="lb" x="150" y="28">aeroporto</text>
+      <text class="lb" x="445" y="83">60 km</text>
+      <g class="nd" id="n-cnf"><circle cx="70" cy="40" r="11"/><text x="70" y="74">Confins</text></g>
+      <g class="nd" id="n-pam"><circle cx="230" cy="40" r="11"/><text x="230" y="24">Pampulha</text></g>
+      <g class="nd" id="n-cen"><circle cx="360" cy="95" r="11"/><text x="360" y="128">Centro e Savassi</text></g>
+      <g class="nd" id="n-inh"><circle cx="530" cy="95" r="11"/><text x="530" y="128">Inhotim</text></g>
+    </svg>
+  </section>
+  <div class="day-head">
+    <h2 id="day-title"></h2>
+    <div class="bar"><i id="bar"></i></div>
+    <span class="bar-l" id="bar-l"></span>
+  </div>
+  <div class="filters">
+    <button class="chip" id="f-opt" aria-pressed="true">Mostrar opcionais</button>
+    <button class="chip" id="f-free" aria-pressed="false">Só gratuitos</button>
+  </div>
+  <ol class="tl" id="tl"></ol>
+</main>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="hot-t">
+    <h2 id="hot-t">Hotéis sugeridos para os quatro</h2>
+    <div class="hotel"><h3>Holiday Inn Belo Horizonte Savassi</h3><p>Nota 9,0 no Booking, com mais de 1.200 avaliações. Piscina, quartos para famílias e buffet com opções para crianças.</p><p class="pr">R$ 1.994,58 por 3 noites, um quarto para os quatro</p></div>
+    <div class="hotel"><h3>Max Savassi Apart Service</h3><p>Nota 8,9. É um apart-hotel, com mais espaço que um quarto comum, piscina e minimercado no prédio.</p><p class="pr">R$ 3.208,60 por 3 noites</p></div>
+    <div class="hotel"><h3>Royal Golden Hotel Savassi</h3><p>Nota 8,6. Piscina, restaurante e refeições para crianças, a poucas quadras da Praça da Liberdade.</p><p class="pr">R$ 2.842,64 por 3 noites</p></div>
+    <p class="note">Preços do Booking vistos em 14/12/2026 para 15 a 18/01/2027, só como exemplo, porque as datas da viagem ainda não estão confirmadas. Na hora de reservar, confira se o quarto acomoda os quatro. Nada foi reservado.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="cost-t">
+    <h2 id="cost-t">Simulador de gastos com ingressos e traslados</h2>
+    <div id="costs"></div>
+    <div class="total"><span>Total estimado para os quatro</span><strong id="total">R$ 0</strong></div>
+    <p class="note">Valores dos sites oficiais vistos em dezembro de 2026, exceto o carrinho de Inhotim e o táxi do aeroporto, que vêm de guias de viagem de 2020 a 2023 e podem ter subido. Nada está comprado.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="pre-t">
+    <h2 id="pre-t">Antes de ir</h2>
+    <details><summary>Ingressos de Inhotim</summary><p>Inteira R$ 65 e meia R$ 32,50, no site oficial. Crianças e jovens de 6 a 18 anos pagam meia, então leve documento das crianças. Às quartas e no último domingo do mês a entrada é gratuita, com retirada antecipada no Sympla, mas o parque lota. Em dezembro fecha nos dias 24, 25 e 31 e em 1º de janeiro.</p></details>
+    <details><summary>Carro alugado ou aplicativo</summary><p>Inhotim fica a cerca de 60 km de BH e tem estacionamento gratuito, então um carro alugado em Confins facilita esse dia e a volta ao aeroporto. Sem carro, há vans e ônibus saindo de BH, e aplicativo funciona bem dentro da cidade.</p></details>
+    <details><summary>Do aeroporto para o hotel</summary><p>O ônibus executivo Conexão Aeroporto vai direto até a Avenida Álvares Cabral, perto da Savassi. Táxi ou aplicativo levam uns 45 minutos sem trânsito. Para quatro pessoas com malas, o aplicativo costuma compensar.</p></details>
+    <details><summary>Planetário do Espaço do Conhecimento</summary><p>Ingressos só no dia, na recepção, a partir de 2 horas antes da sessão. Inteira R$ 20 e meia R$ 10 para menores de 21. Crianças de até 12 anos entram com um adulto. A sessão começa na hora e não deixa entrar atrasado.</p></details>
+    <details><summary>Zoológico e Aquário</summary><p>De terça a domingo, das 8h às 17h, com entrada até 16h. O Aquário do Rio São Francisco tem ingresso à parte. Crianças pagam meia com documento.</p></details>
+    <details><summary>Horários para conferir</summary><p>O horário da Igrejinha da Pampulha e o do Mercado Central vêm de um guia da UFMG de 2025. O MM Gerdau é gratuito, mas o site oficial não mostrou o horário. Vale confirmar esses três perto da viagem.</p></details>
+  </section>
+</main>
+
+<script>
+var DAYS=[
+{id:"d1",w:"Dia 1",n:1,title:"Dia 1: chegada à noite",nodes:["cnf","cen"],items:[
+{id:"a1",t:"17h50",h:"Voo LA3590 saindo de Porto Alegre",d:"Pouso em Confins às 20h00.",tags:["Avião"]},
+{id:"a2",t:"20h30",h:"Bagagem e saída do aeroporto",d:"Aplicativo, táxi ou o ônibus executivo Conexão Aeroporto. Se for alugar carro para a viagem toda, retire aqui.",tags:["Confins"]},
+{id:"a3",t:"21h30",h:"Check-in no hotel",d:"Conte uns 45 minutos de estrada sem trânsito.",tags:["Savassi"]},
+{id:"a4",t:"22h",h:"Lanche perto do hotel",d:"A Savassi tem padarias e lanchonetes abertas até tarde. Melhor dormir cedo, porque o dia seguinte é cheio.",tags:["Savassi"],opt:1}]},
+{id:"d2",w:"Dia 2",n:2,title:"Dia 2: Mercado Central e Praça da Liberdade",nodes:["cen"],items:[
+{id:"b1",t:"9h",h:"Mercado Central",d:"Queijos, doce de leite, pão de queijo e artesanato. Abre de segunda a sábado das 8h às 18h e domingo até 13h.",tags:["Centro","free"]},
+{id:"b2",t:"12h",h:"Almoço mineiro no Mercado",d:"Os bares do Mercado servem pratos típicos. Para as crianças, pastel e pão de queijo resolvem.",tags:["Centro"]},
+{id:"b3",t:"14h",h:"Espaço do Conhecimento UFMG",d:"Exposições e o planetário, um dos mais modernos do país. Compre o ingresso do planetário na recepção assim que chegar, porque a venda é só no dia.",tags:["Praça da Liberdade","paid"],cost:"plan"},
+{id:"b4",t:"16h",h:"MM Gerdau, Museu das Minas e do Metal",d:"Museu gratuito sobre minérios e metais, ao lado do Espaço do Conhecimento.",tags:["Praça da Liberdade","free"]},
+{id:"b5",t:"17h30",h:"Volta pela Praça da Liberdade",d:"Jardins, fontes e os prédios históricos do Circuito Liberdade.",tags:["Praça da Liberdade","free"]},
+{id:"b6",t:"Noite",h:"Jantar na Savassi",d:"Perto do hotel, a pé.",tags:["Savassi"]}]},
+{id:"d3",w:"Dia 3",n:3,title:"Dia 3: Inhotim o dia inteiro",nodes:["cen","inh"],items:[
+{id:"c1",t:"8h",h:"Saída para Brumadinho",d:"Cerca de 60 km. O parque abre às 9h30 e tem estacionamento gratuito.",tags:["Estrada"]},
+{id:"c2",t:"9h30",h:"Entrada em Inhotim",d:"Durante a semana fecha às 16h30; sábado, domingo e feriado às 17h30. Fecha às segundas, e em dezembro abre só de quarta a domingo.",tags:["Inhotim","paid"],cost:"inh"},
+{id:"c3",t:"Manhã",h:"Galerias e jardins",d:"Escolham poucas galerias e caminhem sem pressa. Água, protetor solar e tênis confortável fazem diferença.",tags:["Inhotim"]},
+{id:"c4",t:"Opção",h:"Carrinho elétrico entre as galerias",d:"Ajuda quando as pernas das crianças cansarem. Funciona das 10h até perto do fechamento.",tags:["Inhotim","paid"],opt:1,cost:"cart"},
+{id:"c5",t:"12h30",h:"Almoço dentro do parque",d:"Há restaurantes e lanchonetes no Inhotim.",tags:["Inhotim"]},
+{id:"c6",t:"16h30",h:"Volta para BH",d:"Saia antes do fechamento para pegar menos trânsito.",tags:["Estrada"]},
+{id:"c7",t:"Noite",h:"Jantar tranquilo",d:"Dia de muita caminhada; vale algo perto do hotel.",tags:["Savassi"]}]},
+{id:"d4",w:"Dia 4",n:4,title:"Dia 4: Pampulha e pôr do sol na serra",nodes:["pam","cen"],items:[
+{id:"e1",t:"8h30",h:"Jardim Zoológico e Jardim Botânico",d:"De terça a domingo, das 8h às 17h, entrada até 16h. Fecha às segundas.",tags:["Pampulha","paid"],cost:"zoo"},
+{id:"e2",t:"10h30",h:"Aquário do Rio São Francisco",d:"Fica no mesmo complexo, com ingresso à parte.",tags:["Pampulha","paid"],opt:1,cost:"aq"},
+{id:"e3",t:"12h30",h:"Almoço na orla da Lagoa da Pampulha",d:"",tags:["Pampulha"]},
+{id:"e4",t:"14h",h:"Igrejinha São Francisco de Assis",d:"Obra de Niemeyer com painéis de Portinari. Visitação de terça a sexta, então confira o dia.",tags:["Pampulha"]},
+{id:"e5",t:"15h",h:"Casa do Baile",d:"Na beira da lagoa, de quarta a domingo, das 10h às 18h.",tags:["Pampulha"],opt:1},
+{id:"e6",t:"16h30",h:"Parque das Mangabeiras e Praça do Papa",d:"Vista da cidade inteira no fim da tarde. O parque é gratuito, de terça a domingo, das 8h às 17h; a Praça do Papa fica ao lado.",tags:["Mangabeiras","free"]},
+{id:"e7",t:"Noite",h:"Jantar",d:"",tags:["Savassi"]}]},
+{id:"d5",w:"Dia 5",n:5,title:"Dia 5: último dia e voo à noite",nodes:["cen","cnf"],items:[
+{id:"f1",t:"Até 12h",h:"Check-out e malas no hotel",d:"Peça para guardar as malas até a tarde.",tags:["Savassi"]},
+{id:"f2",t:"Manhã",h:"O que ficou faltando",d:"Uma volta no Parque Municipal, no Centro, ou a Pampulha, se a Igrejinha estava fechada no Dia 4.",tags:["Centro","free"],opt:1},
+{id:"f3",t:"12h30",h:"Último almoço mineiro",d:"",tags:["Centro"]},
+{id:"f4",t:"Tarde",h:"Lembranças",d:"Se não comprou no Dia 2, volte ao Mercado Central para queijo e doce de leite.",tags:["Centro"],opt:1},
+{id:"f5",t:"17h30",h:"Saída para Confins",d:"Conte uma hora por causa do trânsito do fim de tarde, para chegar umas duas horas antes do voo.",tags:["Estrada"]},
+{id:"f6",t:"20h45",h:"Voo LA3591 para Porto Alegre",d:"Chegada às 23h00.",tags:["Avião"]}]}
+];
+var COSTS=[
+{id:"inh",l:"Inhotim: 2 inteiras e 2 meias",min:195,max:195,on:1},
+{id:"cart",l:"Carrinho elétrico de Inhotim, 4 pessoas",min:120,max:120,on:0},
+{id:"plan",l:"Planetário: 2 inteiras e 2 meias",min:60,max:60,on:1},
+{id:"zoo",l:"Zoológico: 2 inteiras e 2 meias",min:21,max:43,on:1},
+{id:"aq",l:"Aquário: 2 inteiras e 2 meias",min:32,max:32,on:0},
+{id:"taxi",l:"Aplicativo Confins e hotel, ida e volta",min:200,max:240,on:1}
+];
+var YT={b1:"Mercado Central Belo Horizonte",b3:"Planetário Espaço do Conhecimento UFMG",b4:"MM Gerdau Museu das Minas e do Metal",b5:"Praça da Liberdade Belo Horizonte",c2:"Inhotim com crianças",e1:"Zoológico de Belo Horizonte",e2:"Aquário do Rio São Francisco BH",e4:"Igreja São Francisco de Assis Pampulha",e6:"Praça do Papa Belo Horizonte mirante"};
+var NODE={cnf:"n-cnf",pam:"n-pam",cen:"n-cen",inh:"n-inh"};
+var $=function(i){return document.getElementById(i)};
+var store={get:function(k,f){try{var v=localStorage.getItem("bh:"+k);return v===null?f:JSON.parse(v)}catch(e){return f}},set:function(k,v){try{localStorage.setItem("bh:"+k,JSON.stringify(v))}catch(e){}}};
+var done=store.get("done",{}),costOn=store.get("cost",{}),showOpt=store.get("opt",true),onlyFree=false;
+var cur=store.get("tab",0),hash=location.hash.replace("#","");
+DAYS.forEach(function(d,i){if(d.id===hash)cur=i});
+if(cur<0||cur>=DAYS.length)cur=0;
+var R=function(n){return "R$ "+n.toLocaleString("pt-BR")};
+function progress(d){var t=d.items.filter(function(x){return !x.opt}),n=t.filter(function(x){return done[x.id]}).length;return [n,t.length]}
+function drawTabs(){
+  $("tabs").innerHTML=DAYS.map(function(d,i){var p=progress(d);
+    return '<button class="tab" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'"><span class="dw">Dia</span><span class="dn">'+d.n+'</span><span class="pg">'+p[0]+'/'+p[1]+'</span></button>'}).join("");
+}
+function drawDay(){
+  var d=DAYS[cur];
+  $("day-title").textContent=d.title;
+  Object.keys(NODE).forEach(function(k){$(NODE[k]).classList.toggle("on",d.nodes.indexOf(k)>-1)});
+  var p=progress(d);
+  $("bar").style.width=(p[1]?p[0]/p[1]*100:0)+"%";
+  $("bar-l").textContent=p[0]+" de "+p[1]+" paradas principais feitas";
+  $("tl").innerHTML=d.items.map(function(x){
+    var tags=x.tags.map(function(t){return t==="free"?'<span class="tag free">gratuito</span>':t==="paid"?'<span class="tag paid">pago</span>':'<span class="tag">'+t+'</span>'}).join("");
+    if(x.opt)tags+='<span class="tag opt">opcional</span>';
+    var hide=(x.opt&&!showOpt)||(onlyFree&&x.tags.indexOf("free")<0);
+    return '<li class="it'+(done[x.id]?' done':'')+'"'+(hide?' hidden':'')+'><div class="tm">'+x.t+'</div><div><h3>'+x.h+'</h3>'+(x.d?'<p>'+x.d+'</p>':'')+'<div class="row">'+tags+(YT[x.id]?'<a class="yt" href="https://www.youtube.com/results?search_query='+encodeURIComponent(YT[x.id])+'" target="_blank" rel="noopener">▶ YouTube</a>':'')+'<label class="ck"><input type="checkbox" data-id="'+x.id+'"'+(done[x.id]?' checked':'')+'> Feito</label></div></div></li>'}).join("");
+  $("f-opt").setAttribute("aria-pressed",showOpt);
+  $("f-free").setAttribute("aria-pressed",onlyFree);
+}
+function drawCosts(){
+  $("costs").innerHTML=COSTS.map(function(c){var on=c.id in costOn?costOn[c.id]:c.on;
+    return '<div class="cost-row"><label><input type="checkbox" data-c="'+c.id+'"'+(on?' checked':'')+'> '+c.l+'</label><span class="pr">'+(c.min===c.max?R(c.min):R(c.min)+' a '+R(c.max))+'</span></div>'}).join("");
+  var lo=0,hi=0;COSTS.forEach(function(c){var on=c.id in costOn?costOn[c.id]:c.on;if(on){lo+=c.min;hi+=c.max}});
+  $("total").textContent=lo===hi?R(lo):R(lo)+" a "+R(hi);
+}
+function go(i){cur=i;store.set("tab",i);try{history.replaceState(null,"","#"+DAYS[i].id)}catch(e){}drawTabs();drawDay()}
+$("tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)go(+b.dataset.i)});
+$("tl").addEventListener("change",function(e){var id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;store.set("done",done);drawTabs();drawDay()});
+$("costs").addEventListener("change",function(e){var id=e.target.dataset.c;if(!id)return;costOn[id]=e.target.checked;store.set("cost",costOn);drawCosts()});
+$("f-opt").onclick=function(){showOpt=!showOpt;store.set("opt",showOpt);drawDay()};
+$("f-free").onclick=function(){onlyFree=!onlyFree;drawDay()};
+drawTabs();drawDay();drawCosts();
+</script>
+</body>
+</html>
